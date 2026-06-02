@@ -78,6 +78,34 @@ form?.addEventListener('submit', (event) => {
   form.reset();
 });
 
+const galleryFilterButtons = document.querySelectorAll('.gallery-filter-button');
+const galleryItems = document.querySelectorAll('.gallery-item[data-category]');
+const galleryGrid = document.querySelector('.gallery-grid');
+
+function setGalleryFilter(filter) {
+  galleryFilterButtons.forEach((button) => {
+    button.classList.toggle('is-active', button.dataset.filter === filter);
+  });
+
+  galleryItems.forEach((item) => {
+    const category = item.dataset.category;
+    const shouldShow = filter === 'all' || category === filter;
+    item.classList.toggle('hidden', !shouldShow);
+  });
+}
+
+galleryFilterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    setGalleryFilter(button.dataset.filter || 'all');
+  });
+});
+
+// Initialize gallery on page load
+if (galleryGrid) {
+  galleryGrid.classList.add('is-visible');
+  setGalleryFilter('all');
+}
+
 if (yearNode) {
   yearNode.textContent = String(new Date().getFullYear());
 }
